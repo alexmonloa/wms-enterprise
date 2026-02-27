@@ -20,6 +20,7 @@ const fetcher = (url: string) =>
 export default function DashboardPage() {
   const [search, setSearch] = useState("")
   const [debouncedSearch, setDebouncedSearch] = useState("")
+  const [selectedProduct, setSelectedProduct] = useState<{ productId: number; warehouseId: number } | null>(null)
 
   useEffect(() => {
     const timer = setTimeout(() => setDebouncedSearch(search), 300)
@@ -46,7 +47,7 @@ export default function DashboardPage() {
 
       <main className="flex flex-1 flex-col gap-6 px-6 pb-6 lg:flex-row">
         <section className="flex-1 min-w-0 flex flex-col gap-4" aria-label="Product Inventory">
-       
+          
           <div className="relative w-full max-w-sm">
             <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
             <Input
@@ -62,10 +63,11 @@ export default function DashboardPage() {
             products={products ?? []}
             isLoading={isLoading}
             error={error}
+            onSelectProduct={(pId, wId) => setSelectedProduct({ productId: pId, warehouseId: wId })}
           />
         </section>
         <aside className="w-full lg:w-96 shrink-0" aria-label="Order Placement">
-          <OrderForm />
+          <OrderForm selectedItem={selectedProduct} />
         </aside>
       </main>
     </div>

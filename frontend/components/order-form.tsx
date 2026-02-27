@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import {
   Card,
   CardContent,
@@ -16,12 +16,25 @@ import { toast } from "sonner"
 
 const API_BASE = "http://localhost:8081/api"
 
-export function OrderForm() {
+interface OrderFormProps {
+  selectedItem?: { productId: number; warehouseId: number } | null
+}
+
+export function OrderForm({ selectedItem }: OrderFormProps) {
   const [customerId, setCustomerId] = useState(1)
   const [productId, setProductId] = useState<number | "">("")
   const [warehouseId, setWarehouseId] = useState(1)
   const [quantity, setQuantity] = useState<number | "">("")
   const [isSubmitting, setIsSubmitting] = useState(false)
+
+  useEffect(() => {
+    if (selectedItem) {
+      setProductId(selectedItem.productId)
+      setWarehouseId(selectedItem.warehouseId)
+
+      setQuantity("") 
+    }
+  }, [selectedItem])
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
@@ -55,11 +68,10 @@ export function OrderForm() {
       })
 
       if (!response.ok) {
-
-  const errorData = await response.json().catch(() => null)
-  const errorMessage = errorData?.message || `Order failed (${response.status})`
-  throw new Error(errorMessage)
-}
+        const errorData = await response.json().catch(() => null)
+        const errorMessage = errorData?.message || `Order failed (${response.status})`
+        throw new Error(errorMessage)
+      }
 
       toast.success("Order placed successfully", {
         description: `Product #${productId} x${quantity} for Customer #${customerId}`,
@@ -70,8 +82,7 @@ export function OrderForm() {
       setQuantity("")
     } catch (err) {
       toast.error("Failed to place order", {
-        description:
-          err instanceof Error ? err.message : "Please check the API connection",
+        description: err instanceof Error ? err.message : "Please check the API connection",
       })
     } finally {
       setIsSubmitting(false)
@@ -128,9 +139,7 @@ export function OrderForm() {
               min={1}
               placeholder="Enter product ID"
               value={productId}
-              onChange={(e) =>
-                setProductId(e.target.value ? Number(e.target.value) : "")
-              }
+              onChange={(e) => setProductId(e.target.value ? Number(e.target.value) : "")}
               className="bg-secondary border-border text-foreground"
               required
             />
@@ -146,9 +155,7 @@ export function OrderForm() {
               min={1}
               placeholder="Enter quantity"
               value={quantity}
-              onChange={(e) =>
-                setQuantity(e.target.value ? Number(e.target.value) : "")
-              }
+              onChange={(e) => setQuantity(e.target.value ? Number(e.target.value) : "")}
               className="bg-secondary border-border text-foreground"
               required
             />
