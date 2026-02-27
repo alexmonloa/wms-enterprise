@@ -2,20 +2,15 @@ Enterprise Warehouse Management System (WMS)
 
 A full-stack Warehouse Management System built with a modern tech stack. This project demonstrates complex relational database management, robust backend API design, and a highly responsive, component-based frontend.
 
-Frontend (generated with help of AI):Next.js (App Router), React, TypeScript, Tailwind CSS, shadcn/ui, SWR.
-Backend: Java 21, Spring Boot 3.x, Spring Data JPA, Hibernate, RESTful APIs.
+Frontend (generated with help of AI):Next.js, React, TypeScript, Tailwind CSS, shadcn/ui, SWR.
+Backend: Java 21, Spring Boot 4.0.3, Spring Data JPA, Hibernate, RESTful APIs.
 Database: PostgreSQL (with Triggers, Views, and Stored Procedures).
 
 Key Features
 1. Real-time Dashboard: Displays total products, active orders, low stock alerts, and revenue with auto-refresh (SWR polling).
 2. Inventory Management: Tracks product stock across multiple physical warehouses. Server-side search and filtering by SKU or product name.
-3. Order Processing: Advanced transactional order processing utilizing PostgreSQL Stored Procedures (`process_order`) to prevent race conditions and ensure data consistency during checkout.
+3. Order Processing: Advanced transactional order processing utilizing PostgreSQL Stored Procedures ('process_order') to prevent race conditions and ensure data consistency during checkout.
 4. Dynamic Categorization: UI automatically adapts styling based on product categories returned from the backend.
-
-Screenshots
-1. Dashboard & Inventory View
-2. Order Placement Form
-3. Search & Filtering
 
 How to run locally
 
